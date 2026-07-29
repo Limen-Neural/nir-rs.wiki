@@ -1,5 +1,9 @@
 # Tensor and Metadata
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 `src/types.rs`
 
 ## `DType` / `TensorData`

@@ -1,5 +1,9 @@
 # nir-rs
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Pure-Rust implementation of the Neuromorphic Intermediate Representation (NIR).**
 
 **Version:** 0.3.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0
