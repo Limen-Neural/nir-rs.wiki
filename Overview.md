@@ -2,18 +2,15 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+Wiki map for **Limen-Neural/nir-rs**, grounded in package `main` @ `1043cbf` (0.4.3).
 
-Wiki map for **Limen-Neural/nir-rs**, grounded in package `main` @ `df72fc9` (v0.3.0).
-
-Devin org wiki (if available):  
-https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/nir-rs?branch=main
+nir-rs is the typed Rust home for NIR graphs: build, validate, inspect, and round-trip `.nir` files with graph-level fidelity to the Python reference. Public-facing docs live in the [README](https://github.com/Limen-Neural/nir-rs/blob/main/README.md) (rewritten for consumers in 0.4.2), [CHANGELOG.md](https://github.com/Limen-Neural/nir-rs/blob/main/CHANGELOG.md), and [COMPATIBILITY.md](https://github.com/Limen-Neural/nir-rs/blob/main/COMPATIBILITY.md) — this wiki mirrors them.
 
 ## Page Map
 
 | Page | Purpose |
 |------|---------|
-| [Home](Home) | Intro and roadmap |
+| [Home](Home) | Intro and releases |
 | [Getting Started](Getting-Started) | Install and first graph |
 | [Project Structure](Project-Structure) | Layout |
 | [Architecture](Architecture) | Scope |
@@ -25,11 +22,16 @@ https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/nir-rs?bra
 | [Errors](Errors) | Error taxonomy |
 | [Testing and Fixtures](Testing-and-Fixtures) | Compatibility suite |
 | [CI and Quality](CI-and-Quality) | Quality bar |
-| [Ecosystem](Ecosystem) | Upstream + Limen |
+| [Ecosystem](Ecosystem) | Upstream + consumers |
 | [Glossary](Glossary) | Terms |
+
+## Related
+
+- Repo: https://github.com/Limen-Neural/nir-rs
+- crates.io: https://crates.io/crates/nir-rs
+- docs.rs: https://docs.rs/nir-rs
+- Docker: `ghcr.io/limen-neural/nir-rs:0.4.3` (also on Docker Hub)
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*

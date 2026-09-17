@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 `src/nodes.rs` — closed `NirNode` enum. Wire names via `type_name()` must match `io::wire::WIRE_TYPES`.
 
 ## Wire types (19)
@@ -32,14 +30,16 @@ Reject / never write: `CurrLIF`, `Convolution`, `Integrator`, `SumPooling`, …
 
 ## Optional fields
 
-Examples: `v_reset`, `w_in` may be absent on wire; reader fills Python-compatible defaults so in-memory graphs match `nir.read`.
+Examples: `v_reset`, `w_in` may be absent on wire; the reader fills Python-compatible defaults so in-memory graphs match `nir.read`.
 
 ## Padding
 
 Symbolic modes `"same"` / `"valid"` as strings; explicit integer padding as arrays.
 
+## Opt-in parameter validation
+
+`NirNode::validate_parameters` / `NirGraph::validate_parameters` check local convolution and pooling invariants (weight rank, groups, channel-group divisibility, extent arity/rank/dtype/positivity), with typed `ParameterError` surfaced as `NirError::InvalidNodeParameters`. HDF5 reads stay permissive and the default writer does not run these checks — call them after import when you want the guarantees.
+
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*

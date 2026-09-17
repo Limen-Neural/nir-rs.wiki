@@ -2,14 +2,12 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 `src/io/wire.rs` — always compiled.
 
 ## Layout
 
 ```text
-/version                 scalar string (optional on read)
+/version                 scalar string (optional on read by default; policy via ReadOptions)
 /node                    group — root NIRGraph
   type                   "NIRGraph"
   edges                  (E, 2) string dataset
@@ -26,11 +24,11 @@
 
 ## Version policy
 
-Matches upstream: write package-compat version; **do not** reject unknown versions on read. Default write string: **`1.0.8`**.
+Matches upstream: write the package-compat version (`DEFAULT_NIR_VERSION` = `"1.0.8"`); **do not** reject unknown versions on read by default — see [File I/O](File-IO) for the opt-in `VersionPolicy` (`RequirePresent`, `CompatibleMajor`).
 
 ## Link name rules
 
-Node/metadata names reject empty, `/`, `.`, `..`, NULs. Dotted names like `lif1.lif` are allowed (real fixtures use them).
+Node/metadata names reject empty, `/`, `.`, `..`, NULs. Dotted names like `lif1.lif` are allowed (real fixtures use them). Fuzz target `link_names` exercises these rules.
 
 ## Related
 
@@ -39,6 +37,4 @@ Node/metadata names reject empty, `/`, `.`, `..`, NULs. Dotted names like `lif1.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*

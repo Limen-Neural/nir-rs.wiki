@@ -2,27 +2,29 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 | Term | Definition |
 |------|------------|
-| **NIR** | Neuromorphic Intermediate Representation |
-| **`.nir`** | HDF5 container for NIR graphs |
-| **NirGraph** | In-memory nodes + edges + metadata |
-| **NirNode** | Closed enum of computational node kinds |
-| **Wire type** | Exact HDF5 `type` string (`CubaLIF`, `LIF`, …) |
-| **hdf5-metno** | Maintained HDF5 Rust bindings used by this crate |
-| **Round-trip fidelity** | Graph semantics preserved, not byte-identical files |
-| **DEFAULT_NIR_VERSION** | `"1.0.8"` when writing without graph.version |
+| **NIR** | Neuromorphic Intermediate Representation — standard interchange format for spiking neural networks (neuroir.org) |
+| **`.nir`** | HDF5 file containing a NIR graph (node groups + edges + `/version`) |
+| **NirGraph** | In-memory graph: insertion-ordered nodes, directed edges, optional nested graphs |
+| **NirNode** | Closed enum of node kinds; wire type strings must match the Python reference exactly |
+| **Wire type** | The `type` string on disk (`LIF`, `CubaLIF`, `Conv2d`, `NIRGraph`, …) — unknown strings are `UnknownNodeType` |
+| **DType** | Tensor element type: F32, F64, I64, Bool |
+| **VersionPolicy** | Opt-in `/version` compatibility check (`Permissive` default, `RequirePresent`, `CompatibleMajor`) |
+| **Read budget** | Decoded-allocation byte budget (`max_bytes`) and node/edge/nested-graph count budgets for untrusted reads |
+| **Atomic write** | Writes staged in the destination directory, then atomically swapped in |
+| **Graph-level fidelity** | Round-trip equality at the node/edge level (not byte-identical to h5py) |
+| **validate_structure** | Structural check (endpoints, duplicate edges; cycles allowed) |
+| **validate_parameters** | Opt-in conv/pool parameter invariants producing typed `ParameterError` |
+| **fixtures** | Vendored Python-produced `.nir` files proving interoperability |
 
 ## See Also
 
 - [Home](Home)
-- [Nodes](Nodes)
+- [NirGraph](NirGraph)
+- [File I/O](File-IO)
 - [Wire Format](Wire-Format)
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*

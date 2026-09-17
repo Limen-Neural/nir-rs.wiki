@@ -2,13 +2,11 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 `src/graph.rs`
 
 ```rust
 pub struct NirGraph {
-    pub nodes: IndexMap<String, NirNode>,  // insertion order
+    pub nodes: IndexMap<String, NirNode>,  // insertion order, stable iteration
     pub edges: Vec<(String, String)>,      // directed (src, dst)
     pub metadata: HashMap<String, MetadataValue>,
     pub version: Option<String>,           // from /version on load
@@ -24,19 +22,19 @@ pub struct NirGraph {
 | `add_edge(from, to)` | Append; no endpoint check until validate |
 | `get` / `get_mut` | Lookup by name |
 | `len` / `is_empty` | Node count |
-| `validate_structure()` | Endpoints exist, no duplicate directed edges, nested graphs recurse |
+| `validate_structure()` | Endpoints exist, no duplicate directed edges; cycles are **allowed** — type/shape inference is out of scope |
+| `validate_parameters()` | Opt-in convolution/pooling parameter invariants via `NirNode::validate_parameters` |
 
-**Cycles are allowed.** Shape inference is out of scope.
+## Nested graphs
 
-Nested `NirNode::Graph` subgraphs re-validate; errors may be re-prefixed.
+Nested `NirNode::Graph` subgraphs re-validate with path context (errors are `/`-prefixed with the nested path). Validation walks nested subgraphs on a **heap-allocated work list** — process-stack usage no longer grows with nesting depth. Public bound: `NirGraph::MAX_NESTING_DEPTH = 1024`; graphs nested deeper return `NirError::InvalidGraph` with nested path context instead of aborting.
 
 ## Related
 
 - [Nodes](Nodes)
 - [File I/O](File-IO)
+- [Errors](Errors)
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*

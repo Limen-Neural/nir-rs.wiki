@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 `src/types.rs`
 
 ## `DType` / `TensorData`
@@ -17,11 +15,11 @@
 
 ## `Tensor`
 
-Dense row-major (C-order) shape + typed data. Shape/data private to preserve `product(shape) == len(data)`.
+Dense row-major (C-order) shape + typed data. Shape/data are private to preserve `product(shape) == len(data)`.
 
-Constructors: `from_f32`, `from_f64`, `from_i64`, etc. (return `Result` on length mismatch).
+Constructors: `from_f32`, `from_f64`, `from_i64`, etc. (return `Result` on length mismatch). Fuzz harnesses (`fuzz/fuzz_targets/tensor_new.rs`) exercise constructor invariants.
 
-On HDF5 read, narrower integer types widen to **i64**; float widths preserved.
+On HDF5 read, narrower integer types widen to **i64**; float widths preserved. This is an intentional fidelity behavior — graph semantics, not raw HDF5 types, drive equality.
 
 ## Metadata
 
@@ -29,6 +27,4 @@ On HDF5 read, narrower integer types widen to **i64**; float widths preserved.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*

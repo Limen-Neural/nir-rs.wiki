@@ -2,36 +2,27 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+## Upstream
 
-## Upstream NIR
+| Link | Role |
+|------|------|
+| https://github.com/neuromorphs/NIR | Spec and Python reference |
+| https://neuroir.org/docs/ | Upstream docs |
+| DOI 10.1038/s41467-024-52259-9 | Preferred paper citation (Nature Communications 2024; see `CITATION.cff`) |
 
-| Resource | URL |
-|----------|-----|
-| Python IR / serializers | https://github.com/neuromorphs/NIR |
-| Docs | https://neuroir.org/docs/ |
-| Paper | Nature Comm. 2024 · DOI 10.1038/s41467-024-52259-9 |
+NIR was conceived at the Telluride Neuromorphic Workshop 2023 (acknowledged in the README).
 
-## Limen Neural consumers (planned / adjacent)
+## This crate
 
-| Crate | Relationship |
-|-------|----------------|
-| **nir-rs** (this) | Shared Rust IR + `.nir` I/O |
-| silicon-bridge | Hardware mapping from graphs |
-| axon-encoder | Sensory encoding pipelines |
-| neuromod | SNN dynamics (not IR) |
-| engram-parser | GGUF weights (orthogonal format) |
-| hybrid-fusion | ANN↔SNN orchestration |
+- https://github.com/Limen-Neural/nir-rs — Pure-Rust NIR under the Limen-Neural org
+- https://crates.io/crates/nir-rs — `nir-rs = "0.4.3"`
+- https://docs.rs/nir-rs — docs (default features)
 
-Tracking: [LIM-822](https://linear.app/rpd-34/issue/LIM-822), GitHub milestones / issue #1.
+## Consumers
 
-## Related
-
-- [Architecture](Architecture)
-- [Wire Format](Wire-Format)
+- **silicon-bridge** (rmems) — SNN→FPGA deployment layer; consumes NIR graphs rather than reimplementing HDF5 decode
+- **brainstem-daemon**, **limbic-critic**, **plasticity-lab**, **neuromod** — broader Limen-Neural SNN stack; NIR is the interchange format between them
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `df72fc9` (main)*
+*Last updated: September 16, 2026 · package tip `1043cbf` (main)*
