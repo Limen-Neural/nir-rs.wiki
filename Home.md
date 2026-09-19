@@ -65,3 +65,35 @@ Dual-licensed under MIT or Apache-2.0. Vendored test fixtures under `tests/fixtu
 *Last updated: September 18, 2026 · package tip `b4dc783` (main, 0.4.3) · Devin (Cognition)*
 
 *Devin DeepWiki: [nir-rs](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/nir-rs?branch=main) @ `b4dc783`*
+
+## Devin DeepWiki mirror
+
+Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `b4dc783`, branch `main`) by **Devin (Cognition)**.
+
+- [1. Overview](deepwiki/1-Overview)
+- [1.1. Getting Started](deepwiki/1.1-Getting-Started)
+- [1.2. Project Conventions and Versioning](deepwiki/1.2-Project-Conventions-and-Versioning)
+- [2. Core Graph Model](deepwiki/2-Core-Graph-Model)
+- [2.1. NirGraph: Graph Container and Validation](deepwiki/2.1-NirGraph-Graph-Container-and-Validation)
+- [2.2. NirNode: Neuromorphic Primitives](deepwiki/2.2-NirNode-Neuromorphic-Primitives)
+- [2.3. Tensor and Type System](deepwiki/2.3-Tensor-and-Type-System)
+- [2.4. Structural and Parameter Validation](deepwiki/2.4-Structural-and-Parameter-Validation)
+- [2.5. Error Handling](deepwiki/2.5-Error-Handling)
+- [3. HDF5 I/O Layer](deepwiki/3-HDF5-IO-Layer)
+- [3.1. Public I/O API: read and write](deepwiki/3.1-Public-IO-API-read-and-write)
+- [3.2. Wire Format and HDF5 Layout](deepwiki/3.2-Wire-Format-and-HDF5-Layout)
+- [3.3. Read Pipeline: Decoding and Field Synthesis](deepwiki/3.3-Read-Pipeline-Decoding-and-Field-Synthesis)
+- [3.4. Write Pipeline: Staging, Compression, and Atomic Rename](deepwiki/3.4-Write-Pipeline-Staging-Compression-and-Atomic-Rename)
+- [3.5. Version Policy and Resource Budgets](deepwiki/3.5-Version-Policy-and-Resource-Budgets)
+- [4. Testing and Quality Assurance](deepwiki/4-Testing-and-Quality-Assurance)
+- [4.1. Property-Based and Unit Tests](deepwiki/4.1-Property-Based-and-Unit-Tests)
+- [4.2. Fixture-Based Interoperability Tests](deepwiki/4.2-Fixture-Based-Interoperability-Tests)
+- [4.2.1. Hugging Face Fixtures and Attribution](deepwiki/4.2.1-Hugging-Face-Fixtures-and-Attribution)
+- [4.3. Error-Path and Security Tests](deepwiki/4.3-Error-Path-and-Security-Tests)
+- [4.4. Fuzz Harnesses](deepwiki/4.4-Fuzz-Harnesses)
+- [5. CI/CD and Infrastructure](deepwiki/5-CICD-and-Infrastructure)
+- [5.1. CI Workflow](deepwiki/5.1-CI-Workflow)
+- [5.2. Packaging, Semver Gate, and Docker](deepwiki/5.2-Packaging-Semver-Gate-and-Docker)
+- [5.3. Coverage, Static Analysis, and Quality Bar](deepwiki/5.3-Coverage-Static-Analysis-and-Quality-Bar)
+- [6. Compatibility Reference](deepwiki/6-Compatibility-Reference)
+- [7. Glossary](deepwiki/7-Glossary)
