@@ -1,5 +1,7 @@
 # nir-rs
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/nir-rs?branch=main)
+
 ![Wiki hero](assets/hero-16x9.jpg)
 
 **Pure-Rust implementation of the Neuromorphic Intermediate Representation (NIR) — the standard interchange format for spiking neural networks.**
