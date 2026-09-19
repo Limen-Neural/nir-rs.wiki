@@ -60,4 +60,6 @@ Dual-licensed under MIT or Apache-2.0. Vendored test fixtures under `tests/fixtu
 
 ---
 
-*Last updated: September 16, 2026 · package tip `1043cbf` (main, 0.4.3)*
+*Last updated: September 18, 2026 · package tip `b4dc783` (main, 0.4.3) · Devin (Cognition)*
+
+*Devin DeepWiki: [nir-rs](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/nir-rs?branch=main) @ `b4dc783`*

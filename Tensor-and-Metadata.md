@@ -27,4 +27,4 @@ On HDF5 read, narrower integer types widen to **i64**; float widths preserved. T
 
 ---
 
-*Last updated: September 16, 2026 · package tip `1043cbf` (main)*
+*Last updated: September 18, 2026 · package tip `b4dc783` (main) · Devin (Cognition)*

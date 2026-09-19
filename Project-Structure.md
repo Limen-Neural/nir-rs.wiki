@@ -61,4 +61,4 @@ docs.rs builds with default features (no libhdf5 on their image).
 
 ---
 
-*Last updated: September 16, 2026 · package tip `1043cbf` (main)*
+*Last updated: September 18, 2026 · package tip `b4dc783` (main) · Devin (Cognition)*

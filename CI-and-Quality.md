@@ -34,4 +34,4 @@ Dependabot covers Cargo + GitHub Actions. Docker build runs without secrets and 
 
 ---
 
-*Last updated: September 16, 2026 · package tip `1043cbf` (main)*
+*Last updated: September 18, 2026 · package tip `b4dc783` (main) · Devin (Cognition)*

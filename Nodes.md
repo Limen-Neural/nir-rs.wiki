@@ -42,4 +42,4 @@ Symbolic modes `"same"` / `"valid"` as strings; explicit integer padding as arra
 
 ---
 
-*Last updated: September 16, 2026 · package tip `1043cbf` (main)*
+*Last updated: September 18, 2026 · package tip `b4dc783` (main) · Devin (Cognition)*

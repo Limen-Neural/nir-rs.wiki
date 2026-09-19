@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Wiki map for **Limen-Neural/nir-rs**, grounded in package `main` @ `1043cbf` (0.4.3).
+Wiki map for **Limen-Neural/nir-rs**, grounded in package `main` @ `b4dc783` (0.4.3).
 
 nir-rs is the typed Rust home for NIR graphs: build, validate, inspect, and round-trip `.nir` files with graph-level fidelity to the Python reference. Public-facing docs live in the [README](https://github.com/Limen-Neural/nir-rs/blob/main/README.md) (rewritten for consumers in 0.4.2), [CHANGELOG.md](https://github.com/Limen-Neural/nir-rs/blob/main/CHANGELOG.md), and [COMPATIBILITY.md](https://github.com/Limen-Neural/nir-rs/blob/main/COMPATIBILITY.md) — this wiki mirrors them.
 
@@ -34,4 +34,4 @@ nir-rs is the typed Rust home for NIR graphs: build, validate, inspect, and roun
 
 ---
 
-*Last updated: September 16, 2026 · package tip `1043cbf` (main)*
+*Last updated: September 18, 2026 · package tip `b4dc783` (main) · Devin (Cognition)*
