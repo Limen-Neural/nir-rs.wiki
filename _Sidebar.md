@@ -1,4 +1,8 @@
-## nir-rs DeepWiki
+## nir-rs wiki
+
+**0.4.5** · main `f2d6177` · MSRV 1.98.1
+
+- [Home](Home)
 
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
@@ -15,15 +19,17 @@
 - [3.3. Read Pipeline: Decoding and Field Synthesis](3.3-Read-Pipeline-Decoding-and-Field-Synthesis)
 - [3.4. Write Pipeline: Staging, Compression, and Atomic Rename](3.4-Write-Pipeline-Staging-Compression-and-Atomic-Rename)
 - [3.5. Version Policy and Resource Budgets](3.5-Version-Policy-and-Resource-Budgets)
+- [3.6. Untrusted Files and HDF5 Read Hardening](3.6-Untrusted-Files-and-HDF5-Read-Hardening)
 - [4. Testing and Quality Assurance](4-Testing-and-Quality-Assurance)
 - [4.1. Property-Based and Unit Tests](4.1-Property-Based-and-Unit-Tests)
 - [4.2. Fixture-Based Interoperability Tests](4.2-Fixture-Based-Interoperability-Tests)
 - [4.2.1. Hugging Face Fixtures and Attribution](4.2.1-Hugging-Face-Fixtures-and-Attribution)
+- [4.2.2. Synfire Registry Fixtures](4.2.2-Synfire-Registry-Fixtures)
 - [4.3. Error-Path and Security Tests](4.3-Error-Path-and-Security-Tests)
 - [4.4. Fuzz Harnesses](4.4-Fuzz-Harnesses)
 - [5. CI/CD and Infrastructure](5-CICD-and-Infrastructure)
 - [5.1. CI Workflow](5.1-CI-Workflow)
-- [5.2. Packaging, Semver Gate, and Docker](5.2-Packaging-Semver-Gate-and-Docker)
+- [5.2. Packaging, Semver Gate, and Dev Environments](5.2-Packaging-Semver-Gate-and-Dev-Environments)
 - [5.3. Coverage, Static Analysis, and Quality Bar](5.3-Coverage-Static-Analysis-and-Quality-Bar)
 - [6. Compatibility Reference](6-Compatibility-Reference)
 - [7. Glossary](7-Glossary)

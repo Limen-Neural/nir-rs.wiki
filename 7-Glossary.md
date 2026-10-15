@@ -1,149 +1,77 @@
-<!-- DeepWiki source=Limen-Neural/nir-rs branch=main locale=en commit=b4dc7835 generated_at=2026-09-19T01:06:25.190115 -->
+<!-- Wiki Keeper (Grok Bot): refreshed against nir-rs main f2d6177 (0.4.5) on 2026-10-15 -->
 
 # Glossary
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
+Source files for this page:
 
-- [COMPATIBILITY.md](COMPATIBILITY.md)
-- [src/io/mod.rs](src/io/mod.rs)
-- [src/lib.rs](src/lib.rs)
-- [src/nodes.rs](src/nodes.rs)
-- [src/types.rs](src/types.rs)
+- [src/graph.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/graph.rs)
+- [src/nodes.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/nodes.rs)
+- [src/types.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/types.rs)
+- [src/error.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/error.rs)
+- [src/io/mod.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs)
+- [src/io/hdf5_read.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs)
+- [src/io/version.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/version.rs)
+- [src/io/wire.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/wire.rs)
 
 </details>
 
+Terms are listed alphabetically. Each one links to code at `f2d6177` and to the wiki page that covers it in depth.
 
+| Term | Meaning | Code / page |
+|------|---------|-------------|
+| **Allocation size check** *(0.4.5)* | Each decoded buffer must be ≤ `isize::MAX` bytes. Overflow fails closed with `ReadLimitExceeded` (bounded) or `InvalidTensor` (unbounded) | `allocation_bytes`, `charge_allocation` [src/io/hdf5_read.rs:1361-1389](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1361-L1389). See [3.6](3.6-Untrusted-Files-and-HDF5-Read-Hardening) |
+| **Alias / hard-link cycle** | One `NIRGraph` group reachable twice. Rejected by `LocationToken` tracking that is never popped | [src/io/hdf5_read.rs:317-349](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L317-L349) |
+| **C-order** | Row-major element layout of `Tensor` data | `Tensor` [src/types.rs:104-110](https://github.com/Limen-Neural/nir-rs/blob/main/src/types.rs#L104-L110) |
+| **`CompatibleMajor`** | `VersionPolicy` variant that accepts listed SemVer majors | [src/io/version.rs:49-70](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/version.rs#L49-L70). See [3.5](3.5-Version-Policy-and-Resource-Budgets) |
+| **CountLedger** | Internal checked, monotonic counter behind `max_nodes`, `max_edges`, and `max_nested_graphs` | [src/io/hdf5_read.rs:54-107](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L54-L107) |
+| **Cuba (CubaLI / CubaLIF)** | Current-based leaky integrator, with or without fire. Rust variants `NirNode::CubaLi` / `CubaLif`, wire types `CubaLI` / `CubaLIF` | [src/nodes.rs:55-113](https://github.com/Limen-Neural/nir-rs/blob/main/src/nodes.rs#L55-L113) |
+| **Decoded-allocation budget** | `ReadOptions::max_bytes`, a cap on bytes the reader allocates. It is not a file-size limit | [src/io/mod.rs:120-155](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L120-L155) |
+| **`DEFAULT_NIR_VERSION`** | `"1.0.8"`, written when no version is set | [src/io/mod.rs:110-115](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L110-L115) |
+| **DType** | `F32`, `F64`, `I64`, `Bool`, the in-memory element types. Narrower on-disk integers widen to `I64` | [src/types.rs:13-24](https://github.com/Limen-Neural/nir-rs/blob/main/src/types.rs#L13-L24) |
+| **Edge** | `(String, String)` source → destination. Order is significant and preserved | `NirGraph::edges` [src/graph.rs:27-36](https://github.com/Limen-Neural/nir-rs/blob/main/src/graph.rs#L27-L36) |
+| **Extent overflow** *(0.4.5)* | A dataset whose shape product doesn't fit `usize`. Detected by `dataset_element_count` and `checked_shape_product` | [src/io/hdf5_read.rs:1391-1449](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1391-L1449) |
+| **Field synthesis** | Filling absent `v_reset` (zeros like `v_threshold`, for LIF/CubaLIF/IF) and `w_in` (ones like `v_leak`, for CubaLI/CubaLIF) on read | [src/io/hdf5_read.rs:968-997](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L968-L997). See [3.3](3.3-Read-Pipeline-Decoding-and-Field-Synthesis) |
+| **Filter allowlist** *(0.4.5)* | Only deflate, shuffle, and Fletcher32 dataset filters may be read. Others give `InvalidGraph` | [src/io/hdf5_read.rs:1108-1189](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1108-L1189) |
+| **Fixture corpus** | Vendored real `.nir` files: paper, Hugging Face, and Synfire (0.4.5) | [4.2](4.2-Fixture-Based-Interoperability-Tests) |
+| **Hard cap** | `MAX_NESTED_GRAPHS = 1024` graph groups per file, enforced on read and write | [src/io/hdf5_read.rs:36-43](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L36-L43) |
+| **I / IF / LI / LIF** | Integrator, integrate-and-fire, leaky integrator, leaky integrate-and-fire. Rust variants `I`, `If`, `Li`, `Lif` | [src/nodes.rs:55-113](https://github.com/Limen-Neural/nir-rs/blob/main/src/nodes.rs#L55-L113) |
+| **Link name** | An HDF5 group member name. `wire::check_link_name` rejects empty names, `.`/`..`, `/`, and NUL | [src/io/wire.rs:117-145](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/wire.rs#L117-L145) |
+| **`MAX_NESTING_DEPTH`** | `NirGraph::MAX_NESTING_DEPTH = 1024`, the in-memory nesting bound for the validators | [src/graph.rs:101](https://github.com/Limen-Neural/nir-rs/blob/main/src/graph.rs#L101) |
+| **MetadataMap / MetadataValue** | `HashMap<String, MetadataValue>`. The variants are `String`, `StringList`, `F64`, `I64`, `Bool`, and `Tensor` | [src/types.rs:291-316](https://github.com/Limen-Neural/nir-rs/blob/main/src/types.rs#L291-L316) |
+| **NIR** | Neuromorphic Intermediate Representation, the cross-framework SNN graph format from neuromorphs/NIR | [1](1-Overview) |
+| **`NIRGraph`** | Wire type of a (sub)graph. `/node` must be one. In Rust it is `NirNode::Graph(Box<NirGraph>)` | [src/nodes.rs:110-112](https://github.com/Limen-Neural/nir-rs/blob/main/src/nodes.rs#L110-L112) |
+| **NirGraph** | The graph container: `nodes: IndexMap`, `edges: Vec`, `metadata: HashMap`, `version: Option<String>` | [src/graph.rs:27-36](https://github.com/Limen-Neural/nir-rs/blob/main/src/graph.rs#L27-L36) |
+| **NirNode** | Closed enum of 19 node kinds (18 leaves plus `Graph`) | [src/nodes.rs:55-113](https://github.com/Limen-Neural/nir-rs/blob/main/src/nodes.rs#L55-L113) |
+| **Padding** | `Padding::Same`, `Padding::Valid`, or `Padding::Explicit(..)` for convolutions. The symbolic forms are strings on the wire | [src/nodes.rs:18-29](https://github.com/Limen-Neural/nir-rs/blob/main/src/nodes.rs#L18-L29) |
+| **ParameterError** | Why `validate_parameters` failed (weight rank, groups, extents, bias, …) | [src/error.rs:14-109](https://github.com/Limen-Neural/nir-rs/blob/main/src/error.rs#L14-L109) |
+| **Preflight (filter header)** *(0.4.5)* | Raw `H5Pget_nfilters` / `H5Pget_filter2` check of filter IDs and parameter counts (at most 32) before hdf5-metno parses them | [src/io/hdf5_read.rs:1119-1189](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1119-L1189) |
+| **ReadOptions** | Budgets and version policy for `read_with` / `read_version_with` | [src/io/mod.rs:171-195](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L171-L195) |
+| **ReadLimitResource** | `Nodes`, `Edges`, or `NestedGraphs`, carried by `ReadCountLimitExceeded` | [src/error.rs:116-126](https://github.com/Limen-Neural/nir-rs/blob/main/src/error.rs#L116-L126) |
+| **Sorted node order** | The reader inserts nodes in sorted-name order, not file or producer order | [src/io/hdf5_read.rs:371-374](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L371-L374) |
+| **Staging protocol** | The writer encodes into a private `0700` staging directory, flushes, and atomically renames. No fsync | [3.4](3.4-Write-Pipeline-Staging-Compression-and-Atomic-Rename) |
+| **Synfire** | The model registry (`synfire.rpd-34.dev`) that supplied the five pinned 0.4.5 fixtures | [4.2.2](4.2.2-Synfire-Registry-Fixtures) |
+| **Tensor / TensorData** | Shape plus contiguous data (`F32`, `F64`, `I64`, or `Bool` vectors). `Tensor::new` checks that the shape product equals the data length | [src/types.rs:40-50](https://github.com/Limen-Neural/nir-rs/blob/main/src/types.rs#L40-L50), [src/types.rs:146-160](https://github.com/Limen-Neural/nir-rs/blob/main/src/types.rs#L146-L160) |
+| **`VersionPolicy`** | `Permissive` (default), `RequirePresent`, or `CompatibleMajor { majors }` | [src/io/version.rs:29-70](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/version.rs#L29-L70) |
+| **VDS** | HDF5 virtual dataset. Always rejected on read | [src/io/hdf5_read.rs:1076-1106](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1076-L1106) |
+| **Wire type** | The exact HDF5 `type` string, for example `CubaLIF`, `Conv2d`, or `SumPool2d`. All of them are listed in `WIRE_TYPES` | [src/io/wire.rs:40-73](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/wire.rs#L40-L73) |
+| **WriteOptions** | `compression` (default gzip 4), `version`, `validate` (default true) | [src/io/mod.rs:243-327](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L243-L327) |
 
-This page provides definitions for the domain-specific terminology, architectural concepts, and data structures used throughout the `nir-rs` codebase. It serves as a bridge between the neuromorphic engineering domain and the Rust implementation details.
+## Error taxonomy (quick reference)
 
-## Core Concepts
+| Variant | Typical source |
+|---------|----------------|
+| `DuplicateNode`, `MissingNode`, `DuplicateEdge` | `NirGraph::insert_node`, `validate_structure` |
+| `InvalidGraph` | structure problems, illegal link names, read-side container and filter guards |
+| `InvalidTensor` | `Tensor::new`, element types with no DType, overflowing extents and allocations |
+| `InvalidNodeParameters { node, node_type, kind }` | `validate_parameters` only |
+| `MissingField`, `UnknownNodeType`, `Io` | read path |
+| `IncompatibleVersion`, `ReadLimitExceeded`, `ReadCountLimitExceeded` | `read_with` options |
+| `Unimplemented` | `io` stubs without the `hdf5` feature |
 
-### NIR (Neuromorphic Intermediate Representation)
-A framework-agnostic graph format designed for Spiking Neural Networks (SNNs). It allows models to move between simulators (like Norse, Sinabs, or Rockpool) and neuromorphic hardware without manual rewriting [COMPATIBILITY.md:3-4](). The Rust implementation provides a typed, high-performance representation [src/lib.rs:3-8]().
+Full detail: [2.5 Error Handling](2.5-Error-Handling).
 
-### The Graph Model
-The top-level container in `nir-rs` is the `NirGraph`. It represents a directed graph where nodes are computational primitives and edges represent the flow of data or spikes [src/lib.rs:12-16]().
-
-| Entity | Code Type | Description |
-| :--- | :--- | :--- |
-| **Graph** | `NirGraph` | Holds a map of nodes, a list of edges, and global metadata [src/lib.rs:123-123](). |
-| **Node** | `NirNode` | A variant in a closed enum representing a specific SNN operation [src/nodes.rs:45-55](). |
-| **Edge** | `(String, String)` | A directed identity link between a source node name and a destination node name [src/lib.rs:12-16](). |
-| **Tensor** | `Tensor` | An N-dimensional array holding parameters like weights, biases, or time constants [src/types.rs:104-110](). |
-
-Sources: [src/lib.rs:3-16](), [src/nodes.rs:45-55](), [src/types.rs:104-110]()
-
-## Structural Mapping: Natural Language to Code
-
-The following diagram maps high-level NIR concepts to their specific implementations in the `nir-rs` crate, bridging Natural Language Space to Code Entity Space.
-
-**Diagram: Concept to Entity Mapping**
-```mermaid
-graph TD
-    subgraph "Natural Language Space"
-        A["TheModel"]
-        B["NeuronLayer"]
-        C["Connection"]
-        D["Parameters"]
-    end
-
-    subgraph "Code Entity Space"
-        A1["NirGraph"]
-        B1["NirNode"]
-        C1["EdgesVec"]
-        D1["Tensor"]
-    end
-
-    A --- A1
-    B --- B1
-    C --- C1
-    D --- D1
-
-    A1 -->|contains| B1
-    A1 -->|defines| C1
-    B1 -->|parameterizedBy| D1
-```
-Sources: [src/lib.rs:123-125](), [src/nodes.rs:45-55](), [src/types.rs:104-110]()
-
-## Data Representation Terms
-
-### C-Order (Row-Major)
-Tensors in `nir-rs` are stored in C-order (row-major), where the last dimension is contiguous in memory [src/types.rs:83-85](). This matches the default layout of NumPy, ensuring compatibility with the Python NIR reference.
-
-### DType
-The `DType` enum specifies the scalar type of data within a `TensorData` buffer [src/types.rs:11-24]().
-*   `F32`: 32-bit float [src/types.rs:15-17]().
-*   `F64`: 64-bit float [src/types.rs:17-19]().
-*   `I64`: 64-bit signed integer [src/types.rs:19-21]().
-*   `Bool`: Boolean [src/types.rs:21-24]().
-
-### MetadataMap
-A type alias used to store free-form key-value pairs associated with nodes or the graph itself [src/lib.rs:125-125]().
-
-Sources: [src/types.rs:11-85](), [src/lib.rs:123-125]()
-
-## Computational Primitives (`NirNode`)
-
-The `NirNode` enum is a closed set of computational nodes mirroring upstream HDF5 `type` strings [src/nodes.rs:45-55]().
-
-### Node Families
-*   **Ports**: `Input` and `Output` define the graph boundary [src/nodes.rs:55-61]().
-*   **Linear Transforms**: `Affine`, `Linear`, and `Scale` [src/nodes.rs:62-70]().
-*   **Spatial**: `Conv1d`, `Conv2d`, `SumPool2d`, `AvgPool2d`, and `Flatten` [src/nodes.rs:71-106]().
-*   **Neuron Models**:
-    *   `Li`: Leaky Integrator [src/nodes.rs:95-97]().
-    *   `Lif`: Leaky Integrate-and-Fire [src/nodes.rs:98-100]().
-    *   `CubaLif`: Current-based LIF [src/nodes.rs:80-82]().
-    *   `I` / `If`: Integrator / Integrate-and-Fire [src/nodes.rs:89-94]().
-*   **Structural**: `Delay`, `Threshold`, and nested `Graph` [src/nodes.rs:83-112]().
-
-Sources: [src/nodes.rs:45-113]()
-
-## I/O and Wire Format
-
-### Wire Type
-The exact string used in the HDF5 node structures to identify a node type [src/nodes.rs:116-140](). These must match the Python reference exactly (e.g., `CubaLIF`) [src/nodes.rs:128-128]().
-
-### Decoded-Allocation Budget
-A safety mechanism in `ReadOptions` controlled by resource budgets like `max_bytes` [src/io/mod.rs:119-155](). It tracks the cumulative memory required to decode an HDF5 file into a `NirGraph` to prevent denial-of-service vectors from malicious files [src/io/mod.rs:125-155]().
-
-### Staging Protocol
-The process of writing a `.nir` file by staging writes securely before promoting them to the destination path [COMPATIBILITY.md:10-12]().
-
-**Diagram: I/O Data Flow and Entity Mapping**
-```mermaid
-graph LR
-    subgraph "Storage Space"
-        FILE["HDF5File"]
-    end
-
-    subgraph "Code Entity Space"
-        READ["io::read"]
-        WRITE["io::write"]
-        GRAPH["NirGraph"]
-        ERR["NirError"]
-    end
-
-    FILE -->|H5Dread| READ
-    READ -->|constructs| GRAPH
-    READ -.->|onFailure| ERR
-    GRAPH -->|serializesTo| WRITE
-    WRITE -->|atomicRename| FILE
-```
-Sources: [src/io/mod.rs:3-9](), [src/lib.rs:123-125]()
-
-## Error Taxonomy
-
-The `NirError` enum categorizes all failures within the crate [src/lib.rs:122-122]().
-
-| Variant | Context | Meaning |
-| :--- | :--- | :--- |
-| `DuplicateNode` | `NirGraph` | A node name is already taken in the graph map [src/lib.rs:123-123](). |
-| `MissingNode` | `NirGraph` | An edge points to a name not found in the nodes collection [src/lib.rs:123-123](). |
-| `InvalidTensor` | `Tensor` | The product of the `shape` dimensions does not match the `data` length [src/types.rs:152-157](). |
-| `Unimplemented` | `io` | The `hdf5` feature is disabled, but an I/O function was called [src/io/mod.rs:91-107](). |
-
-Sources: [src/lib.rs:122-125](), [src/types.rs:152-157](), [src/io/mod.rs:91-107]()
+---
+*Wiki Keeper (Grok Bot), 2026-10-15, from `main` @ `f2d6177`.*

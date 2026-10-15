@@ -1,123 +1,108 @@
-<!-- DeepWiki source=Limen-Neural/nir-rs branch=main locale=en commit=b4dc7835 generated_at=2026-09-19T01:06:25.190115 -->
+<!-- Wiki Keeper (Grok Bot): refreshed against nir-rs main f2d6177 (0.4.5) on 2026-10-15 -->
 
 # HDF5 I/O Layer
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
+Source files for this page:
 
-- [src/io/mod.rs](src/io/mod.rs)
+- [src/io/mod.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs)
+- [src/io/hdf5_read.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs)
+- [src/io/hdf5_write.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_write.rs)
+- [src/io/version.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/version.rs)
+- [src/io/wire.rs](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/wire.rs)
 
 </details>
 
+`nir_rs::io` reads and writes `.nir` files. A `.nir` file is the upstream NIR interchange format: an HDF5 container whose layout is fixed by neuromorphs/NIR. Files written here load in Python `nir.read`, and Python `nir.write` output loads here [src/io/mod.rs:3-8](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L3-L8).
 
+## Module layout
 
-The `io` module provides the implementation for reading and writing `.nir` files, the official HDF5-based interchange format for Neuromorphic Intermediate Representation (NIR). This layer ensures interoperability between `nir-rs` and the upstream Python `nir` package [src/io/mod.rs:5-8]().
+| File | Role |
+|------|------|
+| `src/io/mod.rs` | Public API (`read`, `read_with`, `read_version`, `read_version_with`, `write`, `write_with`), `ReadOptions`, `WriteOptions`, `DEFAULT_NIR_VERSION` = `"1.0.8"`. A private `backend` module picks the real implementation or the feature-off stubs [src/io/mod.rs:55-115](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L55-L115) |
+| `src/io/hdf5_read.rs` | Reader: security checks, budgets, decoding, field synthesis. Compiled only with `hdf5` |
+| `src/io/hdf5_write.rs` | Writer: preflight, staging directory, compression, atomic rename. Compiled only with `hdf5` |
+| `src/io/version.rs` | `VersionPolicy` and the strict SemVer-core parser. Compiled in both builds |
+| `src/io/wire.rs` | Public wire constants (`KEY_*`, `WIRE_TYPES`), link-name and string validators, padding spellings |
 
-The I/O implementation is feature-gated behind the `hdf5` flag to keep the core graph model dependency-free for users who do not require file access [src/io/mod.rs:12-18](). When the feature is disabled, the API remains available but returns `NirError::Unimplemented` [src/io/mod.rs:24-27]().
+Every public item exists in both builds, and only the bodies are gated. Without `hdf5`, `read`, `write`, and `read_version` return `NirError::Unimplemented` [src/io/mod.rs:24-27](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L24-L27), [src/io/mod.rs:87-109](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/mod.rs#L87-L109).
 
-### System Integration
-The following diagram illustrates how the public API interacts with the HDF5 backend and the core `NirGraph` model, bridging the natural language system concepts to code entities.
-
-**I/O Module Architecture**
 ```mermaid
 graph TD
-    subgraph "Public API [src/io/mod.rs]"
-        read["pub fn read()"]
-        write["pub fn write()"]
-        ReadOptions["pub struct ReadOptions"]
-        WriteOptions["pub struct WriteOptions"]
+    subgraph "Public API (src/io/mod.rs)"
+        R["read / read_with"]
+        RV["read_version / read_version_with"]
+        W["write / write_with"]
+        RO["ReadOptions"]
+        WO["WriteOptions"]
     end
-
-    subgraph "Feature Gated Backend [src/io/backend]"
+    subgraph "backend (feature hdf5)"
         H5R["hdf5_read.rs"]
         H5W["hdf5_write.rs"]
     end
-
-    subgraph "Core Model [src/graph/mod.rs]"
-        NG["NirGraph"]
+    subgraph "backend (feature off)"
+        STUB["NirError::Unimplemented"]
     end
-
-    read -->|delegates| H5R
-    write -->|delegates| H5W
-    H5R -->|constructs| NG
-    H5W -->|inspects| NG
-    ReadOptions -.->|configures| H5R
-    WriteOptions -.->|configures| H5W
+    VP["version.rs: VersionPolicy"]
+    NG["NirGraph (src/graph.rs)"]
+    R --> H5R
+    RV --> H5R
+    W --> H5W
+    R -.-> STUB
+    W -.-> STUB
+    RO -.->|"budgets + version_policy"| H5R
+    WO -.->|"compression, version, validate"| H5W
+    H5R --> VP
+    H5R -->|"builds"| NG
+    H5W -->|"reads"| NG
 ```
-Sources: [src/io/mod.rs:55-108]()
 
----
+## Wire layout in one picture
 
-### Public I/O API: read and write
-The public API provides high-level functions to load and save graphs. It uses `ReadOptions` to enforce security boundaries, such as a `max_bytes` decoded-allocation budget to prevent zip-bomb-style attacks from malformed HDF5 files [src/io/mod.rs:118-155](). `WriteOptions` allow for tuning HDF5-specific parameters like gzip compression levels and atomic staging.
-
-For details on function signatures, option builders, and the feature-gating stub pattern returning `NirError::Unimplemented`, see [Public I/O API: read and write](#3.1).
-
-Sources: [src/io/mod.rs:24-118]()
-
----
-
-### Wire Format and HDF5 Layout
-The `.nir` format follows a specific HDF5 hierarchy. Graphs are stored under a `/node` group, with individual nodes in `/node/nodes/<name>/` and connectivity defined in the `/node/edges` dataset [src/io/wire.rs](). The `WIRE_TYPES` constant defines the exact strings used to identify neuromorphic primitives (e.g., `"LIF"`, `"Conv2d"`) on the wire.
-
-For details on the group hierarchy (`/version`, `/node/nodes/<name>/`, `/node/edges`, metadata), `WIRE_TYPES`, link name/string validators, and padding wire strings, see [Wire Format and HDF5 Layout](#3.2).
-
-Sources: [src/io/mod.rs:55](), [src/io/wire.rs]()
-
----
-
-### Read Pipeline: Decoding and Field Synthesis
-Reading a `.nir` file involves more than just loading data; the pipeline performs node ordering, **DType widening** for scalar metadata, and **field synthesis** for optional parameters. For example, if a node is missing optional fields like `v_reset` or `w_in` on the wire, the reader synthesizes them to match the expected in-memory model.
-
-For details on the decoding logic, nested subgraph decoding, and allocation budgeting, see [Read Pipeline: Decoding and Field Synthesis](#3.3).
-
-Sources: [src/io/mod.rs:118-155](), [src/io/hdf5_read.rs]()
-
----
-
-### Write Pipeline: Staging, Compression, and Atomic Rename
-To prevent file corruption, the write pipeline uses an **atomic staging protocol**. Data is first written to a temporary file in a secure directory (mode `0700` via `secure_staging_base`) before being flushed and promoted to the destination. The pipeline also applies selective gzip compression rules to optimize storage and performance.
-
-For details on the staging lifecycle, untrusted-parent-directory detection, preflight checks, and compression rules, see [Write Pipeline: Staging, Compression, and Atomic Rename](#3.4).
-
-Sources: [src/io/hdf5_write.rs]()
-
----
-
-### Version Policy and Resource Budgets
-The I/O layer handles upstream version compatibility via `io::VersionPolicy` (`RequirePresent`, `CompatibleMajor`) gating `/version` in `src/io/version.rs`. Additionally, `ReadOptions` provides byte and count budgets (`max_nodes`, `max_edges`, `max_nested_graphs`) that raise `ReadLimitExceeded` or `ReadCountLimitExceeded` when exceeded.
-
-For details on version policies and budget enforcement, see [Version Policy and Resource Budgets](#3.5).
-
-Sources: [src/io/mod.rs:31-48](), [src/io/version.rs]()
-
----
-
-### Data Mapping: HDF5 to Code Entities
-The following diagram maps HDF5 file structures to the corresponding internal Rust types and validation constants, bridging the wire format to code entity space.
-
-**HDF5 Wire Mapping**
 ```mermaid
 graph LR
-    subgraph "HDF5 File (.nir)"
-        V["/version"]
-        E["/node/edges"]
-        N["/node/nodes/my_lif/"]
-        T["/node/nodes/my_lif/type"]
+    subgraph "HDF5 file (.nir)"
+        V["/version (string)"]
+        T["/node/type = NIRGraph"]
+        N["/node/nodes/NAME/ (one group per node)"]
+        E["/node/edges (E x 2 strings)"]
+        M["/node/metadata/ (optional)"]
     end
-
-    subgraph "Code Entities [src/io/wire.rs]"
+    subgraph "nir-rs"
         NGV["NirGraph.version"]
-        NGE["NirGraph.edges"]
-        NN["NirNode"]
-        WT["WIRE_TYPES"]
+        NGN["NirGraph.nodes (IndexMap)"]
+        NGE["NirGraph.edges (Vec)"]
+        NGM["NirGraph.metadata"]
+        WT["wire::WIRE_TYPES"]
     end
-
-    V -->|Read into| NGV
-    E -->|Decoded to| NGE
-    N -->|Deserialized as| NN
-    T -->|Validated against| WT
+    V --> NGV
+    N --> NGN
+    N -->|"type checked against"| WT
+    E --> NGE
+    M --> NGM
 ```
-Sources: [src/io/mod.rs:31-48](), [src/io/wire.rs]()
+
+Details are on [Wire Format and HDF5 Layout](3.2-Wire-Format-and-HDF5-Layout).
+
+## Sub-pages
+
+| Page | Covers |
+|------|--------|
+| [3.1 Public I/O API](3.1-Public-IO-API-read-and-write) | Signatures, `ReadOptions` / `WriteOptions` fields and builders, error lists, feature-off stubs |
+| [3.2 Wire Format and HDF5 Layout](3.2-Wire-Format-and-HDF5-Layout) | Group hierarchy, `WIRE_TYPES`, link-name and string validators, padding strings |
+| [3.3 Read Pipeline](3.3-Read-Pipeline-Decoding-and-Field-Synthesis) | Step-by-step `read` flow, sorted node order, dtype widening, `v_reset` / `w_in` synthesis |
+| [3.4 Write Pipeline](3.4-Write-Pipeline-Staging-Compression-and-Atomic-Rename) | Preflight, private staging, compression rules, atomic rename, no fsync |
+| [3.5 Version Policy and Resource Budgets](3.5-Version-Policy-and-Resource-Budgets) | `VersionPolicy`, `max_bytes` charging rules, count budgets, the 1,024-group hard cap |
+| [3.6 Untrusted Files and HDF5 Read Hardening](3.6-Untrusted-Files-and-HDF5-Read-Hardening) *(new)* | Link and storage guards, the 0.4.5 filter allowlist, extent and allocation overflow checks, native libhdf5 guidance |
+
+## What changed in 0.4.5
+
+The public `io` API and `src/io/mod.rs` did not change between `b4dc783` (0.4.4 wiki) and `f2d6177`. All behavior changes are in `src/io/hdf5_read.rs` [CHANGELOG.md:19-27](https://github.com/Limen-Neural/nir-rs/blob/main/CHANGELOG.md#L19-L27):
+
+- **Filter allowlist (LIM-1310, PR #65).** Every dataset the reader opens (version, `type`, tensors, edges, metadata) may use only gzip/deflate, shuffle, or Fletcher32 filters. A raw header preflight runs first, so hdf5-metno 0.14.1 cannot panic on a crafted filter with 33 or more parameters [src/io/hdf5_read.rs:1108-1189](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1108-L1189).
+- **Extent and allocation checks (LIM-1307, PR #59).** Element counts now come from `H5Sget_simple_extent_dims` with a checked product. Every decoded buffer must fit `isize::MAX`. Overflow fails closed in bounded *and* unbounded reads [src/io/hdf5_read.rs:1351-1443](https://github.com/Limen-Neural/nir-rs/blob/main/src/io/hdf5_read.rs#L1351-L1443).
+
+---
+*Wiki Keeper (Grok Bot), 2026-10-15, from `main` @ `f2d6177`.*
