@@ -11,12 +11,15 @@
 | **Version** | **0.4.5** (`Cargo.toml`; on crates.io since 2026-10-08 3:02 AM CT, `max_version` = 0.4.5) |
 | **Tip (main)** | [`f2d6177`](https://github.com/Limen-Neural/nir-rs/commit/f2d6177) (2026-10-08, merge of PR #67) |
 | **Latest git tag / release** | [v0.4.5](https://github.com/Limen-Neural/nir-rs/releases/tag/v0.4.5) @ `f2d6177`, release "v0.4.5 — Fixture compatibility & read hardening" (2026-10-08) |
-| **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
+| **MSRV / Edition** | **Rust 1.99.0** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []`, `hdf5` (links native libhdf5 via `hdf5-metno` 0.14.1 / `hdf5-metno-sys` 0.12.3), `serde` (debug/export only) |
 | **License** | MIT OR Apache-2.0 |
 | **crates.io** | https://crates.io/crates/nir-rs |
 | **docs.rs** | https://docs.rs/nir-rs |
 | **Repo** | https://github.com/Limen-Neural/nir-rs |
+
+> [!NOTE]
+> **Updated 2026-10-26 to main @ `80d47c2`.** The toolchain pin moved from Rust 1.98.1 to **1.99.0** in lockstep across `rust-toolchain.toml`, `package.rust-version`, the CI, package, and coverage workflows, and the `rust:1.99.0-bookworm` Cursor image ([#68](https://github.com/Limen-Neural/nir-rs/pull/68), LIM-1512). It is listed under Unreleased in `CHANGELOG.md`; 0.4.5 on crates.io still declares 1.98.1. No library code changed. See [1.2](1.2-Project-Conventions-and-Versioning#toolchain-and-edition).
 
 > [!IMPORTANT]
 > **Wiki refreshed to main @ `f2d6177` (0.4.5).** The previous wiki was a DeepWiki mirror of `b4dc783` (0.4.4, 2026-09-18). Pages are now written from the code. DeepWiki and Notion are only cross-checks, and the code always wins.

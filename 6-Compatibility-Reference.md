@@ -74,7 +74,7 @@ Sources: [COMPATIBILITY.md:68-76](https://github.com/Limen-Neural/nir-rs/blob/ma
 
 ## Toolchain (MSRV)
 
-There is a single pin, **Rust 1.98.1**, in `rust-toolchain.toml`, GitHub Actions, and `package.rust-version`. CI does not test older compilers [COMPATIBILITY.md:89-96](https://github.com/Limen-Neural/nir-rs/blob/main/COMPATIBILITY.md#L89-L96).
+There is a single pin, **Rust 1.99.0**, in `rust-toolchain.toml`, GitHub Actions, and `package.rust-version`. CI does not test older compilers [COMPATIBILITY.md:89-96](https://github.com/Limen-Neural/nir-rs/blob/main/COMPATIBILITY.md#L89-L96).
 
 ## Updating claims
 

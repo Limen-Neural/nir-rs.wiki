@@ -1,6 +1,6 @@
 ## nir-rs wiki
 
-**0.4.5** · main `f2d6177` · MSRV 1.98.1
+**0.4.5** · main `80d47c2` · MSRV 1.99.0
 
 - [Home](Home)
 

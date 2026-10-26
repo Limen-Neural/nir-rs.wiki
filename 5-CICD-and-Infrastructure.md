@@ -15,7 +15,7 @@ Source files for this page:
 
 
 
-This section provides a high-level overview of the automation, containerization, quality enforcement, and packaging infrastructure used by the `nir-rs` project. The system is designed to ensure strict cross-platform compatibility, enforce semantic versioning across releases, maintain high test coverage, and provide reproducible development environments for contributors. The project enforces a strict Rust toolchain pin (`1.98.1`) across all environments [AGENTS.md:54](https://github.com/Limen-Neural/nir-rs/blob/main/AGENTS.md#L54), [.github/workflows/ci.yml:32](https://github.com/Limen-Neural/nir-rs/blob/main/.github/workflows/ci.yml#L32).
+This section provides a high-level overview of the automation, containerization, quality enforcement, and packaging infrastructure used by the `nir-rs` project. The system is designed to ensure strict cross-platform compatibility, enforce semantic versioning across releases, maintain high test coverage, and provide reproducible development environments for contributors. The project enforces a strict Rust toolchain pin (`1.99.0`) across all environments [AGENTS.md:54](https://github.com/Limen-Neural/nir-rs/blob/main/AGENTS.md#L54), [.github/workflows/ci.yml:32](https://github.com/Limen-Neural/nir-rs/blob/main/.github/workflows/ci.yml#L32).
 
 Sources: [AGENTS.md](https://github.com/Limen-Neural/nir-rs/blob/main/AGENTS.md), [.github/workflows/ci.yml:1-238](https://github.com/Limen-Neural/nir-rs/blob/main/.github/workflows/ci.yml#L1-L238)
 
